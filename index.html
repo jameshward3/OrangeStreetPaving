@@ -874,11 +874,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
     .toolbar{padding:6px 10px;gap:6px}.toolbar .grp label.lbl{display:none}
     .map-panel{width:184px;top:8px;right:8px}
     .drawer{width:100%}
-    .split{flex-direction:column}
-    .pane-map{flex:0 0 46%;min-width:0}
-    .pane-gantt{border-left:0;border-top:1px solid var(--line)}
-    .divider{width:auto;height:9px;cursor:row-resize;border-left:0;border-right:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-    .divider::before{width:44px;height:3px}
+    .split{display:block;position:relative}
+    .pane-map{position:absolute;inset:0;width:100%;min-width:0}
+    .pane-gantt,.divider{display:none!important}
+    #zoom{display:none}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}.spin{animation-duration:2s}}
   @media print{.toolbar,.note-bar,.drawer,.scrim,.map-panel,.divider{display:none!important}body{height:auto;overflow:visible}.board,.pane{overflow:visible}.pane-map{flex-basis:340px}}
@@ -1628,6 +1627,7 @@ function invalidate(){ if(map) setTimeout(()=>map.invalidateSize(),40); }
 let rz; window.addEventListener("resize",()=>{ clearTimeout(rz); rz=setTimeout(()=>{ render(); invalidate(); },160); });
 
 /* boot */
+if(window.matchMedia("(max-width:760px)").matches) el("mapPanel").classList.add("closed");
 render();
 scrollToToday();
 setTimeout(scrollToToday,120);
