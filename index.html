@@ -867,11 +867,24 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   @media (max-width:760px){
     :root{--label-w:150px;--row-h:31px;--head-h:48px}
-    .mast h1{font-size:14px}.mast .sub{font-size:9px}
-    .stats{gap:5px}.stat{padding:3px 7px}.stat b{font-size:11.5px}
+    header.mast{padding:5px 7px 4px;border-bottom-width:2px}
+    .mast-top{align-items:center;flex-wrap:nowrap;gap:6px}
+    .mast h1{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mast .sub{display:none}
+    .mast-right{gap:4px}.compact-btn{display:none}.seal{padding:3px 7px;font-size:8px}
+    .stats{margin-top:4px;gap:3px;flex-wrap:nowrap;overflow:hidden}
+    .stat{min-width:0;flex:1;justify-content:center;gap:3px;padding:2px 3px;border-radius:5px;white-space:nowrap}
+    .stat b{font-size:9.5px}.stat span{font-size:6.5px;letter-spacing:0}
+    .stats .stat:nth-child(n+2):nth-child(-n+5){display:none}
     .lrow .fund{display:none}.lrow{padding:0 8px 0 10px;gap:6px}.lrow .nm{font-size:11.5px}
-    input[type=search]{width:110px}
-    .toolbar{padding:6px 10px;gap:6px}.toolbar .grp label.lbl{display:none}
+    .toolbar{padding:4px 6px;gap:4px;flex-wrap:nowrap;overflow:hidden}
+    .toolbar .grp{flex:none;gap:0}.toolbar .grp label.lbl{display:none}
+    .toolbar input[type=search],.toolbar select,.toolbar button{height:28px;font-size:10px;border-radius:5px}
+    .toolbar input[type=search]{width:92px;padding:4px 6px 4px 25px}
+    .toolbar .field svg{left:7px;width:12px;height:12px}
+    .toolbar select{padding:4px 20px 4px 6px;background-position:right 5px center}
+    .status-control select{width:118px}.ward-control select{width:70px}
+    .group-control,#addBtn,.toolbar .menu,.toolbar .spacer{display:none}
+    .note-bar{display:none!important}
     .map-panel{width:184px;top:8px;right:8px}
     .drawer{width:100%}
     .split{display:block;position:relative}
@@ -904,13 +917,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <svg viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
     <input type="search" id="q" placeholder="Search street…" />
   </div>
-  <div class="grp"><label class="lbl">Status</label>
+  <div class="grp status-control"><label class="lbl">Status</label>
     <select id="fStatus"><option value="upcoming" selected>Approved / Pending</option><option value="">All</option><option value="completed">Completed</option><option value="approved">Approved</option><option value="pending">Pending</option></select>
   </div>
-  <div class="grp"><label class="lbl">Ward</label>
+  <div class="grp ward-control"><label class="lbl">Ward</label>
     <select id="fWard"><option value="">All</option><option>North</option><option>East</option><option>West</option><option>South</option></select>
   </div>
-  <div class="grp"><label class="lbl">Group</label>
+  <div class="grp group-control"><label class="lbl">Group</label>
     <select id="fGroup"><option value="status">Status</option><option value="ward">Ward</option><option value="fund">Fund source</option><option value="year">Start year</option><option value="none">None</option></select>
   </div>
   <div class="spacer"></div>
